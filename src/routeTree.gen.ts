@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AskYourDataRouteImport } from './routes/ask-your-data'
+import { Route as SalesReportsRouteImport } from './routes/sales-reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SqlExplorerRouteImport } from './routes/sql-explorer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AskYourDataRoute = AskYourDataRouteImport.update({
+  id: '/ask-your-data',
+  path: '/ask-your-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SalesReportsRoute = SalesReportsRouteImport.update({
+  id: '/sales-reports',
+  path: '/sales-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SqlExplorerRoute = SqlExplorerRouteImport.update({
+  id: '/sql-explorer',
+  path: '/sql-explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ask-your-data': typeof AskYourDataRoute
+  '/sales-reports': typeof SalesReportsRoute
+  '/settings': typeof SettingsRoute
+  '/sql-explorer': typeof SqlExplorerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ask-your-data': typeof AskYourDataRoute
+  '/sales-reports': typeof SalesReportsRoute
+  '/settings': typeof SettingsRoute
+  '/sql-explorer': typeof SqlExplorerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ask-your-data': typeof AskYourDataRoute
+  '/sales-reports': typeof SalesReportsRoute
+  '/settings': typeof SettingsRoute
+  '/sql-explorer': typeof SqlExplorerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/ask-your-data' | '/sales-reports' | '/settings' | '/sql-explorer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/ask-your-data' | '/sales-reports' | '/settings' | '/sql-explorer'
+  id:
+    | '__root__'
+    | '/'
+    | '/ask-your-data'
+    | '/sales-reports'
+    | '/settings'
+    | '/sql-explorer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AskYourDataRoute: typeof AskYourDataRoute
+  SalesReportsRoute: typeof SalesReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  SqlExplorerRoute: typeof SqlExplorerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ask-your-data': {
+      id: '/ask-your-data'
+      path: '/ask-your-data'
+      fullPath: '/ask-your-data'
+      preLoaderRoute: typeof AskYourDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sales-reports': {
+      id: '/sales-reports'
+      path: '/sales-reports'
+      fullPath: '/sales-reports'
+      preLoaderRoute: typeof SalesReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sql-explorer': {
+      id: '/sql-explorer'
+      path: '/sql-explorer'
+      fullPath: '/sql-explorer'
+      preLoaderRoute: typeof SqlExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AskYourDataRoute: AskYourDataRoute,
+  SalesReportsRoute: SalesReportsRoute,
+  SettingsRoute: SettingsRoute,
+  SqlExplorerRoute: SqlExplorerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

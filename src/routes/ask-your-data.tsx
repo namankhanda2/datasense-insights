@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { PageHeading } from '@/components/page-heading';
+import { QueryWorkspace } from '@/components/query-workspace';
+export const Route = createFileRoute('/ask-your-data')({ head: () => ({ meta: [{ title: 'Ask Your Data — DataSense AI' }, { name: 'description', content: 'Explore example business questions with precomputed sample sales results.' }, { property: 'og:title', content: 'Ask Your Data — DataSense AI' }, { property: 'og:description', content: 'Explore example questions and sample sales insights.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: AskYourData });
+function AskYourData() { return <><PageHeading title="Ask your data" subtitle="Business questions, backed by sample sales data." /><QueryWorkspace /></>; }

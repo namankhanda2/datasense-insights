@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { PageHeading } from '@/components/page-heading';
+import { QueryWorkspace } from '@/components/query-workspace';
+export const Route = createFileRoute('/sql-explorer')({ head: () => ({ meta: [{ title: 'SQL Explorer — DataSense AI' }, { name: 'description', content: 'Inspect and copy prewritten SQL queries and explore sample results.' }, { property: 'og:title', content: 'SQL Explorer — DataSense AI' }, { property: 'og:description', content: 'A transparent view of prewritten analytics queries and sample results.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: SqlExplorer });
+function SqlExplorer() { return <><PageHeading title="SQL explorer" subtitle="A closer look at the queries behind your sample results." /><QueryWorkspace mode="sql" /></>; }
