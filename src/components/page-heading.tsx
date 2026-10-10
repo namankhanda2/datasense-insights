@@ -1,0 +1,7 @@
+import { CalendarDays, Download } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { downloadCsv, sampleQueries } from '@/lib/sample-data';
+
+export function PageHeading({ title, subtitle, period, onPeriodChange, exportable = false }: { title: string; subtitle: string; period?: string; onPeriodChange?: (value: string) => void; exportable?: boolean }) {
+  return <div className="mb-6 flex flex-wrap items-center justify-between gap-4"><div><div className="flex items-center gap-3"><h1 className="text-[26px] font-semibold">{title}</h1><span className="rounded border border-warning/20 bg-warning-subtle px-2 py-1 text-[9px] font-medium text-warning">DEMO</span></div><p className="mt-1.5 text-xs text-muted-foreground">{subtitle}</p></div><div className="flex items-center gap-2">{onPeriodChange && <div className="flex h-9 items-center gap-2 rounded-md border border-input bg-card px-3"><CalendarDays className="size-3.5 text-muted-foreground" /><select aria-label="Reporting period" className="max-w-full bg-transparent text-[11px] outline-none" value={period} onChange={e => onPeriodChange(e.target.value)}><option value="year">Jan 1 – Dec 31, 2025</option><option value="h1">Jan 1 – Jun 30, 2025</option><option value="h2">Jul 1 – Dec 31, 2025</option></select></div>}{exportable && <Button variant="outline" className="text-[11px]" onClick={() => downloadCsv(sampleQueries[1])}><Download />Export report</Button>}</div></div>;
+}
