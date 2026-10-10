@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useRouterState } from '@tanstack/react-router';
-import { LayoutDashboard, MessageSquareText, Code2, ChartNoAxesCombined, Settings2, PanelLeftClose, PanelLeftOpen, ChevronDown, ChevronRight, Database, ArrowUpRight, CircleHelp } from 'lucide-react';
+import { LayoutDashboard, MessageSquareText, Code2, ChartNoAxesCombined, Settings2, PanelLeftClose, PanelLeftOpen, ChevronRight, Database, ArrowUpRight, CircleHelp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navigation = [
