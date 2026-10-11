@@ -12,9 +12,27 @@ def client(tmp_path, monkeypatch):
         yield c
 
 
-def test_health(client):
+def test_health(client, monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     r = client.get("/health")
-    assert r.status_code == 200 and r.json()["status"] == "ok"
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok" and body["ai_configured"] is False and body["data"] == "sample"
+
+
+def test_health_ignores_placeholder_key(client, monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "your_groq_api_key_here")
+    assert client.get("/health").json()["ai_configured"] is False
+
+
+@pytest.mark.parametrize("origin", [
+    "https://datasense-insights.vercel.app",
+    "https://id-preview--1234.lovable.app",
+    "http://localhost:8080",
+])
+def test_cors_allows_production_and_local_origins(client, origin):
+    r = client.get("/health", headers={"Origin": origin})
+    assert r.headers.get("access-control-allow-origin") == origin
 
 
 def test_overview(client):
@@ -31,6 +49,11 @@ def test_categories(client):
 
 def test_chat_without_key(client, monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert client.post("/api/chat", json={"question": "Top products?"}).status_code == 503
+
+
+def test_chat_rejects_placeholder_key(client, monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "your_groq_api_key_here")
     assert client.post("/api/chat", json={"question": "Top products?"}).status_code == 503
 
 

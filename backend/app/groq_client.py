@@ -13,14 +13,27 @@ class AIUnavailableError(RuntimeError):
     pass
 
 
+PLACEHOLDER_KEYS = {"", "your_groq_api_key_here"}
+
+
 def _model() -> str:
-    return os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    return os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+
+def is_configured() -> bool:
+    key = (os.getenv("GROQ_API_KEY") or "").strip()
+    return key not in PLACEHOLDER_KEYS
+
+
+def _api_key() -> str:
+    key = (os.getenv("GROQ_API_KEY") or "").strip()
+    if key in PLACEHOLDER_KEYS:
+        raise AIUnavailableError("GROQ_API_KEY is not configured on the backend.")
+    return key
 
 
 def _call(messages: list[dict], json_mode: bool = False) -> str:
-    key = os.getenv("GROQ_API_KEY")
-    if not key:
-        raise AIUnavailableError("GROQ_API_KEY is not configured on the backend.")
+    key = _api_key()
     payload: dict = {"model": _model(), "messages": messages, "temperature": 0}
     if json_mode:
         payload["response_format"] = {"type": "json_object"}

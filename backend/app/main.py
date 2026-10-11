@@ -1,6 +1,7 @@
 import os
 import sqlite3
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -11,7 +12,7 @@ from . import groq_client
 from .database import connect, init_db
 from .sql_validator import UnsafeSQLError, validate_sql
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 DATA_LABEL = "sample"  # seeded sample data, not real business records
 
@@ -23,8 +24,21 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="DataSense AI API", lifespan=lifespan)
-origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:8080,http://localhost:5173").split(",") if o.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_origin_regex=r"https://.*\.lovable\.app", allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+origins = [
+    o.strip()
+    for o in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:8080,http://localhost:5173,http://127.0.0.1:8080,http://127.0.0.1:5173",
+    ).split(",")
+    if o.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_origin_regex=r"https://.*\.(lovable|vercel)\.app|http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 
 def query(sql: str, params: tuple = ()) -> list[dict]:
@@ -37,7 +51,7 @@ def query(sql: str, params: tuple = ()) -> list[dict]:
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "ai_configured": bool(os.getenv("GROQ_API_KEY")), "data": DATA_LABEL}
+    return {"status": "ok", "ai_configured": groq_client.is_configured(), "data": DATA_LABEL}
 
 
 @app.get("/api/analytics/overview")

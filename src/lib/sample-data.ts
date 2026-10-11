@@ -23,7 +23,7 @@ export const categories = [
 ];
 export type ResultRow = Record<string, string | number>;
 export type ResultColumn = { key: string; label: string; format?: 'currency' | 'number' };
-export type SampleQuery = { id: string; question: string; title: string; sql: string; columns: ResultColumn[]; rows: ResultRow[] };
+export type SampleQuery = { id: string; question: string; title: string; sql: string; columns: ResultColumn[]; rows: ResultRow[]; source?: 'api' };
 const revenueColumn: ResultColumn = { key: 'revenue', label: 'Revenue', format: 'currency' };
 export const sampleQueries: [SampleQuery, SampleQuery, SampleQuery, SampleQuery] = [
   { id: 'categories', question: 'Which product category generated the highest revenue?', title: 'Revenue by product category', sql: `SELECT\n  category,\n  SUM(revenue) AS revenue,\n  SUM(profit) AS profit,\n  SUM(orders) AS orders\nFROM sales\nGROUP BY category\nORDER BY revenue DESC;`, columns: [{ key: 'category', label: 'Product category' }, revenueColumn, { key: 'profit', label: 'Profit', format: 'currency' }, { key: 'orders', label: 'Orders', format: 'number' }, { key: 'share', label: 'Revenue share' }], rows: categories },

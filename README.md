@@ -44,11 +44,33 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? You need Node.js, npm, and Python 3.11+ — [install Node with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+Frontend (sample KPIs/charts until `VITE_API_BASE_URL` is set):
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
 npm i
+cp .env.example .env.local
 npm run dev
+```
+
+FastAPI backend (SQLite sample database; Groq key stays on the server):
+
+```sh
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# put your real Groq key in GROQ_API_KEY
+uvicorn app.main:app --reload --port 8000
+```
+
+With both running, the dashboard loads KPIs/charts from `/api/analytics/*` and live questions from `POST /api/chat`.
+
+```sh
+npm test
+cd backend && python -m pytest -q
 ```
